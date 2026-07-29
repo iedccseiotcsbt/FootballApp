@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { api } from '../../api';
 import { UserPlus, ArrowRight, CloudUpload, CheckCircle, AlertCircle } from 'lucide-react';
 
 export default function AddPlayerForm({ onPlayerAdded }) {
@@ -20,7 +21,7 @@ export default function AddPlayerForm({ onPlayerAdded }) {
     setMessage(null);
 
     try {
-      const res = await fetch('/api/squad', {
+      const res = await api('/api/squad', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { api } from './api';
 import Navbar from './components/Navbar';
 import TacticalPitch from './tab1_formation/feature1_pitch/TacticalPitch';
 import SquadTable from './tab2_squad/feature1_squad_list/SquadTable';
@@ -21,7 +22,7 @@ export default function App() {
   // Fetch Squad Data
   const fetchSquad = () => {
     setSquadLoading(true);
-    fetch('/api/squad')
+    api('/api/squad')
       .then((res) => res.json())
       .then((data) => {
         setSquadData(data);
@@ -36,7 +37,7 @@ export default function App() {
   // Fetch Match Data
   const fetchMatch = () => {
     setMatchLoading(true);
-    fetch('/api/match')
+    api('/api/match')
       .then((res) => res.json())
       .then((data) => {
         setMatchData(data);

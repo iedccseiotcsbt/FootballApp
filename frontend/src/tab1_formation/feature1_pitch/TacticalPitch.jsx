@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { api } from '../../api';
 import { Download, Edit3, Info } from 'lucide-react';
 
 export default function TacticalPitch() {
@@ -8,7 +9,7 @@ export default function TacticalPitch() {
   const [selectedPlayer, setSelectedPlayer] = useState(null);
 
   useEffect(() => {
-    fetch('/api/formation')
+    api('/api/formation')
       .then((res) => res.json())
       .then((data) => {
         setFormationData(data);

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { api } from '../../api';
 import { PlusCircle } from 'lucide-react';
 
 export default function GoalTracker({ onGoalScored, homeTeamName = 'Team Velocity', awayTeamName = 'FC Elite' }) {
@@ -9,7 +10,7 @@ export default function GoalTracker({ onGoalScored, homeTeamName = 'Team Velocit
     setSubmitting(true);
 
     try {
-      const res = await fetch('/api/match/goal', {
+      const res = await api('/api/match/goal', {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ team }),
