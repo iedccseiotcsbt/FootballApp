@@ -1,0 +1,6 @@
+{
+  "name": "Elite Analytics",
+  "description": "Tactical Formation, Match Squad Management, and Scoreboard Ticker",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
